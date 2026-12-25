@@ -1,0 +1,29 @@
+# Private client inputs
+.env
+.env.*
+**/*.local.*
+**/private/
+**/clients/
+**/brands/*
+!**/brands/studio-parcel-nine.md
+
+# Generated files
+dist/*
+build/
+renders/
+node_modules/
+__pycache__/
+*.py[cod]
+*.zip
+!/dist/motion-design-director.zip
+*.bundle
+*.mp4
+*.mov
+*.aep
+*.prproj
+*.wav
+*.mp3
+*.ttf
+*.otf
+.DS_Store
+Thumbs.db
