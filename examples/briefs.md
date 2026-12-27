@@ -23,3 +23,12 @@ Check for profile-specific color and light, 360 frames, a match cut and tactile 
 ## Variation
 
 Ask for the same product for a different brand, using the previous film as an editing reference only. The new film may use the cut logic. It should not inherit the previous brand's name, palette, mark, offer or call to action.
+
+## Local test and handoff prompts
+
+Run the original four fixtures from the skill root with `python scripts/director.py new "../test-land" --exercise land`. Repeat with separate folders and the keys software, object and new-owner. These are deterministic planning fixtures. They do not assess a language model on unseen jobs. Do not render a planning exercise. Use the separate production demos in [the local workflow](../skills/motion-design-director/references/studio.md).
+
+1. **Planning only** — $motion-design-director خطّط لفيديو تعليمي مدته 12 ثانية عن الفرق بين طلبين تجريبيين. استخدم مقياسًا ثابتًا واقترح افتتاحيتين وجدول إطارات على 30fps. توقّف عند الخطة.
+2. **Manual choice** — $motion-design-director جهّز مخطّط مشاهد عربي لتجربة «وصل طلب، يتحوّل للموظف، شوف التجربة» في 9 ثوانٍ. أبغى أشوف أربعة بدائل للإسناد وأختار بنفسي قبل أي رندر.
+3. **Full execution** — $motion-design-director نفّذ عينة منتج هندسية عمودية من الرسوم الأصلية لمدة 8 ثوانٍ على 30fps. التماس عند 126 مع ضربة واحدة، بلا موسيقى أو تعليق. راجع الملف المصدّر وسلّمني MP4 والمصدر.
+4. **Single change** — $motion-design-director افتح خطة النسخة المصدّرة. في b-03 فقط خفّف التقريب من 3% إلى 1% إن كانت قيمته 3%، وثبّت العنوان. احفظ نسخة جديدة ولا تغيّر نص المشهد أو توقيته أو بقية القرارات. اعرض الفرق وراجع حدَّي المشهد.

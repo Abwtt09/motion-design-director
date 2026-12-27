@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="{{LANG}}" dir="{{DIR}}">
+<head>
+  <meta charset="utf-8">
+  <title>Motion Design Director</title>
+  <style>
+    html, body, #motion { margin: 0; width: {{WIDTH}}px; height: {{HEIGHT}}px; overflow: hidden }
+    canvas { display: block }
+  </style>
+</head>
+<body>
+  <div id="motion" data-composition-id="motion" data-start="0"
+       data-width="{{WIDTH}}" data-height="{{HEIGHT}}" data-duration="{{DURATION}}" data-fps="{{FPS}}">
+    <canvas id="stage" width="{{WIDTH}}" height="{{HEIGHT}}"></canvas>
+    {{MIX}}
+  </div>
+  <script src="project.js"></script>
+  <script src="engine.js"></script>
+  <script>
+    (() => {
+      const p = window.MDD.validate(window.INITIAL_PLAN);
+      const stage = document.getElementById('stage');
+      const mix = document.getElementById('foley');
+      // HyperFrames owns audio time. Canvas receives absolute seek seconds.
+      const ready = !mix || mix.readyState >= 2 ? Promise.resolve() : new Promise((resolve, reject) => {
+        mix.addEventListener('loadeddata', resolve, {once: true});
+        mix.addEventListener('error', () => reject(Error('Relink mix.wav')), {once: true});
+      });
+      let time = window.__hfThreeTime ?? 0;
+      let prepared = false;
+      function seek(seconds) {
+        if (!Number.isFinite(seconds)) throw Error('Invalid seek time');
+        time = seconds;
+        if (!prepared) return;
+        const frame = Math.round(seconds * p.fps.num / p.fps.den);
+        const state = window.MDD.draw(stage, p, frame);
+        stage.dataset.frame = String(state.frame);
+      }
+      window.addEventListener('hf-seek', event => seek(Number(event.detail.time)));
+      window.motionReady = Promise.all([document.fonts.ready, ready]).then(() => {
+        prepared = true;
+        seek(time);
+      });
+    })();
+  </script>
+</body>
+</html>

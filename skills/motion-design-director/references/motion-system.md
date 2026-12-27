@@ -41,3 +41,13 @@ These are suggested starting curves, not measurements of the reference clips.
 - Match SFX to actual events: soft directional sweep for a camera move, restrained short impact for a model landing or value reveal, lighter tap for a confirmed selection; no SFX pile-up or loud gimmicks. Use silence/space intentionally.
 - Maintain a clear speech-first mix; duck licensed/background music beneath narration. Avoid clipping, clicks, abrupt audio cuts. Confirm the final audio by listening when possible.
 - For a direct preview or comparison where audio is inaccessible, describe the proposed sound cues as recommendations, not as observed properties of the references.
+
+## Calibration and inspection
+
+Use [the atlas](atlas.md) for runnable teaching cases. These values are experiments at 1080 px wide. Scale by usable element area. Preserve accents and reading time before secondary motion.
+
+- Morph related contours over 0.40–0.75 s. Review correspondence at 0, 25, 50, 75 and 100 percent. Reject folds, disguised crossfades, or changes to protected marks and factual geometry.
+- Offset layer starts by 0.08–0.18 s if order matters. Three 18-frame layers with five frames between starts occupy [0,18), [5,23), [10,28). This is a 28-frame group, independent of editorial transition overlap.
+- Measure overshoot along the signed displacement. With d=end−start, take max(0, max((x−start)/d)−1), or zero if d=0. A 100 → 206 → 200 trajectory overshoots by 6%. Try 0–3% for mass, 4–10% for minor feedback. Settle before reading. A spring coefficient is not this percentage.
+- Anticipation uses 2–6% opposing travel in 0.07–0.14 s, only if the throw and timing justify it. Wiggle uses a stable phase, 0.25–0.65 Hz and 2–6 px on secondary elements. Multiply by smooth attack/release windows and test direct seeking. Keep names and numbers still.
+- Pan turns the camera. Truck translates sideways, with greater displacement near the lens. Dolly changes depth and perspective. Zoom changes framing via focal length. Check bleed, key direction, contact shadows, speed through the cut, scale, simulation repeatability, clipping and anatomy. A newly visible side needs actual geometry or footage. Recompose for 1:1 and 16:9.

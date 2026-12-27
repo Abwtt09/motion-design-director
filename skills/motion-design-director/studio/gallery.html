@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>أطلس الحركة · Motion Atlas</title>
+<link rel="stylesheet" href="gallery.css">
+<script defer src="atlas.js"></script>
+<script defer src="gallery.js"></script>
+</head>
+<body>
+<header>
+  <div><i aria-hidden="true"></i><strong data-label="أطلس الحركة|Motion Atlas"></strong></div>
+  <span dir="ltr">MOTION DESIGN DIRECTOR</span>
+  <button id="lang" type="button">English</button>
+</header>
+<main>
+  <aside>
+    <nav id="tabs"></nav>
+    <input type="search" id="q" aria-label="بحث / search" dir="auto">
+    <details id="filters"><summary data-label="تصفية النتائج|Refine results"></summary><section id="fields"></section></details>
+    <div class="status"><output id="results"></output><button id="reset" data-label="مسح|Clear"></button></div>
+    <section id="list"></section>
+  </aside>
+  <article>
+    <div class="status"><code id="id" dir="ltr"></code><span id="time" dir="ltr"></span></div>
+    <h1 id="title"></h1>
+    <p id="goal" lang="en" dir="ltr"></p>
+    <div id="stage">
+      <figure><canvas id="study" width="1080" height="612"></canvas><figcaption data-label="الدراسة|Study"></figcaption></figure>
+      <figure id="alt"><canvas id="quiet" width="1080" height="612"></canvas><figcaption data-label="البديل الهادئ|Quiet edit"></figcaption></figure>
+    </div>
+    <input type="range" id="seek" min="0" dir="ltr" aria-label="الإطار / frame">
+    <div id="transport" dir="ltr">
+      <button id="play"></button><button id="again" data-label="إعادة|Replay"></button>
+      <button id="prev" aria-label="الإطار السابق / back">−1</button><button id="next" aria-label="الإطار التالي / forward">+1</button>
+      <select id="speed" aria-label="السرعة / speed"><option value="1">1×</option><option value=".5">½×</option><option value=".25">¼×</option></select>
+      <output id="frame"></output>
+    </div>
+    <div class="status">
+      <label><input type="checkbox" id="compare" checked> <span data-label="قارن بالهادئ|Compare quiet"></span></label>
+      <button id="settle" data-label="إطار الاستقرار|Settlement"></button>
+    </div>
+    <section id="strip" dir="ltr"></section>
+    <footer>
+      <span data-label="من بداية الحركة إلى الاستقرار|Motion to settlement"></span>
+      <button id="still" data-label="لقطة PNG|Still PNG"></button>
+      <button id="sheet" data-label="شريط PNG|Strip PNG"></button>
+    </footer>
+    <p id="note"></p>
+    <details>
+      <summary data-label="السجل الكامل بالإنجليزية|Full record"></summary>
+      <dl id="record" lang="en" dir="ltr"></dl>
+    </details>
+  </article>
+</main>
+</body>
+</html>

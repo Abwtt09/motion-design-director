@@ -28,3 +28,9 @@ Use one dominant movement and at most a few supporting accents per beat. Choose 
 Use the timeline's exact frame rate. Convert absolute cue seconds with round(t × fps) once. Keep intervals [start, end) and assign remainders at the sequence boundary. To include both endpoints in N visible frames, sample i / (N − 1) for local i, with N = 1 showing the final state. Otherwise define explicit start and settle frames and keep the settled frame visible before cutting.
 
 Compute every property from local frame, immutable inputs and a fixed seed where needed. Pin fonts, media, random seeds, camera and simulation caches. Avoid timers, live network variation, uncontrolled CSS transitions and previous-frame dependencies. Test a random seek, reverse seek and sequential render of the same frame. Compare geometry, text, content and timing. Make matte bounds, delays, easing, data, sound markers and scene order editable.
+
+## Arabic proof pass
+
+Load licensed font weights before measurement. Verify glyphs, connected joins, punctuation, ascenders, descenders, marks and baseline. Set paragraph direction, isolate mixed runs with bidi isolates or bdi and keep number plus unit together. Preserve the approved digit style. Mask only shaped groups. Use semantic line breaks and recompose when tight. Keep captions editable and complete when required. Measure reading time from first sharp visibility to first obstruction. Test a long three-line wrap plus «مَسار التجربة», «الطلب AX-204 جاهز», «المساحة 8,385.5 م²», «السعر 90,000 ر.ع.» and «نسبة الإنجاز 75%». These are artificial type checks only.
+
+Solve the cubic Bézier x component for its time parameter, then evaluate y. Pin endpoints. Use the [project clock](studio.md) consistently for cuts and adapter sequences.

@@ -27,3 +27,22 @@
 Select the least complex route that actually serves the shot. Use 2D for planar meaning, 2.5D for modest separation of credible layers, 3D for changing perspective or volume. Avoid stretching a flat image to simulate an orbit. For generated concepts, retain a clearly labeled source and editable compositing layers. Use approved tools, licensing, fonts, assets and map rights for the intended distribution. Check the project's installed version and current relevant documentation before using a renderer. Do not start trials, buy tools or add services unnecessarily.
 
 Keep original files untouched and arrange editable tracks by scene, such as background, subject, matte, data, type, adjustment, logo, captions, voice, effects and music. Expose common timing, position and style controls. Package relinkable relative paths and document any licensed dependency that cannot be redistributed. Never bake the only copy of the title, data or mix into a render.
+
+## Direct a decision, then score it
+
+Read the whole script. Write the viewer's question, the turning point and one truthful sentence linking them to a visible proof. Split by change of meaning, not punctuation. For each beat identify the stress, fixed anchor, changed state, entry/exit gaze, and the evidence left if all labels disappear. Several clauses can share a shot. One clause may need several events.
+
+| Intent | Visual test | Reject |
+|---|---|---|
+| Compare | Both subjects share scale, baseline and lighting. Isolate one difference. | A new lens, exposure or crop manufacturing an advantage |
+| State change | Follow a single identifiable subject through cause and response | An unrelated replacement shot |
+| Place / area | Licensed context to verified pin, or a sourced number with unit | Boundary inferred from a pin |
+| Material or service | Demonstrate the real action or a labeled simulation with a consequence | Warped stills, invented screens or fake speed |
+| Steps / number | Reuse the chapter index only at boundaries. Reveal the actual final value. | Counting through fictional prices |
+| Exception / action | Hold the qualification. Then invite one supported action with all required channels | An invented destination or moving disclosure |
+
+Discard missing evidence without a declared fallback, foreign branding, misleading claims, broken type and too-short holds. For each survivor record 0–2 for **proof, eye continuity, tone, useful variety, feasibility** plus one concrete reason. Break ties with the simpler proof. State what stays still. Compare adjacent thumbnails. If the same composition occurs three times, merge, reframe or justify it as a recurring step.
+
+For short, open briefs try two silent openings. Show the outcome early or pose a visual question answered by the action. Compare the first two seconds for honest comprehension. Preserve a slower brief when intended. With presenters, mark eyes, hands, mic and gaze. Try the upper third, hold the face through emotional stakes, cut full-frame to inspect proof, return for a response. Without footage, stage the actual relationship using original geometry. For architecture protect dimensions, openings, materials and the distinction between existing and conceptual work throughout. For UI concepts keep «نموذج تجريبي» visible.
+
+Example decision for the transfer study. A path makes the journey clear but divides attention between the dot and the ticket. A desk opening around that same ticket keeps the ID in focus. If the viewer needs the recipient, choose the desk. For «قارن الطلبين» rebuild the shot on a shared scale. Do not create a second real request without evidence.
