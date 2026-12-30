@@ -30,6 +30,10 @@ Target **90/100**. Award whole points only for reviewed evidence. Identify the f
 
 If a score is low, name the failing frame(s)/timestamp(s), fix the specific visual or motion issue, then repeat the review. Do not let a numerical score override critical facts or verified defects.
 
+## Reference-led review
+
+For [Arabic editorial motion](arabic-editorial.md) and similar work, point to the cause, consequence and stable visual anchor at specific times in the actual cut. Inspect the frame before contact, contact, first response and settled read. Verify the Arabic in the export, including dots, joins, diacritics and number direction. Compare an alternate take on a muted phone-sized viewport. Record the specific change retained. If local files are available, use the [comparison tool](../scripts/reference_compare.py) to locate moments for inspection. Verify each by eye. Pixel changes alone cannot establish legibility, quality or sync.
+
 ## Practical visual review
 - Open the project preview if appropriate and inspect playback at normal speed. Check actual transition midpoint and start/end, each shot hold, data frames and CTA. Test against the final target size including Arabic rendering.
 - If local MP4: use contact_sheet.py from the skill to inspect time-spaced frames or specified beats. Play the result separately for motion and audio; a contact sheet cannot establish easing or mixing quality. Check metadata using ffprobe as needed.

@@ -13,6 +13,14 @@ Version · target format · source and export paths · inspected range · viewin
 - Use the [rubric](../references/quality-gate.md). Record originality /10, art /10, story /10, composition and type /10, motion /15, camera /10, pacing /10, sound /10, engagement /5, technical /10. Target 90/100. Leave the total pending for missing evidence. Flag every hard failure regardless of score.
 - Approve only on the quality gate. State provisional / blocked / approved, remaining limits, source reopen or relink check and exported file playback. Planning alone never certifies a final render.
 
+## Reference-led revision, when relevant
+
+| Source time and visible action | Cut time and original action | Stable anchor and first readable frame | One change tested | Retained version and evidence |
+|---|---|---|---|---|
+| | | | | |
+
+Record manual observations separately from estimated change peaks. Keep any paired frame sheet private.
+
 ## Comparison and recovery
 
 Record request and asset parity, revision A/B, exact frame or range, decision change, visible result, regression and fix, new evidence. Check direct and reverse seeks, event frame and adjacent frames, caption origin, source stops, contact and final frame. Keep separate rows for actual device, simulated viewport, full-speed playback, listening, encoded measurements and still inspection. Mark inaccessible checks unverified. Approve each deliverable independently.

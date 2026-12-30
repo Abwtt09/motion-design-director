@@ -6,6 +6,12 @@ Plan, edit and review original videos from the brief through a verified export. 
 
 [الدليل العربي](#دليل-الاستخدام) · [Skill](skills/motion-design-director/SKILL.md) · [Sample briefs](examples/briefs.md) · [Production worksheet](skills/motion-design-director/templates/production.md)
 
+## تجربة الموشن العربي
+
+بعد فكّ الضغط افتح [editorial.html](skills/motion-design-director/studio/editorial.html) محليًا وغيّر طول ضلع المربّع. راقب كيف يتغيّر الشكل وتبقى المساحة ثابتة. المعاينة صامتة وتصدير الفيديو يدعم مؤثرات صوتية بدون موسيقى. يشرح [تحليل الريل](skills/motion-design-director/references/arabic-editorial.md) كيف تربط حركة الكلمة بالفعل، وكيف تقارن توقيت نسختين محليتين وتصدّر التجربة.
+
+> استخدم $motion-design-director ومرجع TRQ. صمّم لقطة عربية تشرح الفكرة بالحركة. حدّد وش يتغيّر ووش يبقى ثابت، وخلّني أشوف النتيجة بوضوح على الجوال. راجعها بدون صوت قبل إضافة المؤثرات فقط.
+
 ## Music-free by design · مؤثرات بدون موسيقى
 
 Use movement, deliberate holds and physical sound to tell the story. The planner offers **Silence, Contact, Click, Paper and Air pass** per scene. Adjust the gain and apply. Muting the preview leaves the saved edit intact. Choose Silence to remove a cue. Use speech only when supplied for the edit or requested.

@@ -22,15 +22,15 @@ def require(ok, note):
 
 
 TEMPLATES = {"studio/" + n for n in (
-    "index.html", "planner.css", "planner.js", "engine.js", "gallery.html",
+    "editorial.html", "editorial.js", "index.html", "planner.css", "planner.js", "engine.js", "gallery.html",
     "gallery.js", "gallery.css", "atlas.js", "remotion.jsx", "hyperframes.html"
-)} | {"scripts/frames.cjs"}
-CODE = {"scripts/"+n+".py" for n in ("director", "contact_sheet", "foley", "study", "render", "adapters", "render_audit", "chatcut_handoff")}
+)} | {"scripts/frames.cjs", "scripts/editorial.cjs"}
+CODE = {"scripts/"+n+".py" for n in ("director", "contact_sheet", "foley", "study", "render", "adapters", "render_audit", "chatcut_handoff", "reference_compare")}
 HIDDEN = re.compile(r"(?:^|/)(?:\.|private|clients?|secrets?|credentials?|tokens?|node_modules|build|dist|renders|cache|backup)(?:/|\.|$)", re.I)
 
 
 def studies(content):
-    expected = {"DhVxvp0xsNi", "DgaG7PDI8bm", "DhDdFmAIh5X", "DgKneS2s-pc", "DhbFubuB-aX"}
+    expected = {"Dhj6Dp2pzj1", "DhVxvp0xsNi", "DgaG7PDI8bm", "DhDdFmAIh5X", "DgKneS2s-pc", "DhbFubuB-aX"}
     reels = re.findall(r"https://www\.instagram\.com/reel/([A-Za-z0-9_-]{11})/(?=\))", content)
     videos = re.findall(r"https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})(?=\))", content)
     require(expected <= set(reels) and "7g9Qm1e00zU" in videos, "missing study id")
@@ -120,6 +120,9 @@ def check():
                     "obsolete audio or quality instruction in " + name)
     require("contact_sheet.py" in primary and "scripts/contact_sheet.py" in files, "sampler")
     studies(files["references/craft-studies.md"])
+    require("references/arabic-editorial.md" in edges["SKILL.md"] and
+            "studio/editorial.js" in edges["studio/editorial.html"] and
+            "Dhj6Dp2pzj1" in files["references/arabic-editorial.md"], "Arabic reel study and player")
     sound = files["references/sound.md"]
     for host in ("kenney.nl", "sheetwise.itch.io", "untamedpixels.itch.io", "mixkit.co", "pixabay.com", "freesound.org"):
         require("https://" + host + "/" in sound, f"missing sound source {host}")
