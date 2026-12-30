@@ -25,7 +25,25 @@
     }
     return seen;
   }
+  const effects = Object.freeze({
+    'synth:contact': ['settle',.24,'damped impact'],
+    'synth:click': ['settle',.05,'short dry switch'],
+    'synth:paper': ['settle',.16,'paper friction'],
+    'synth:air': ['start',.28,'single air pass']
+  });
+  function eventFrame(s,c) {
+    return c.eventId==='start' ? s.motion.startFrame : s.motion.settleFrame;
+  }
+  function checkAudio(row) {
+    ok(!Object.keys(row).some(k=>/^(bgm|music|soundtrack|musictracks)$/i.test(k)),
+      'احذف مسارات الموسيقى · Remove music tracks, including muted tracks');
+  }
   function validate(p){
+    checkAudio(p);
+    for(const asset of p.assets) {
+      checkAudio(asset);
+      ok(![asset.type,asset.kind,asset.bus].some(k=>/^(bgm|music|soundtrack)$/i.test(k)), 'Remove music assets');
+    }
     ok(p.schemaVersion===1 && typeof p.projectId==='string' && p.projectId && p.projectId===p.brand.projectId &&
        int(p.revision)&&p.revision>0,'إصدار أو مشروع مختلف · Project/version');
     ok([p.width,p.height,p.durationFrames,p.fps.num,p.fps.den].every(n=>int(n)&&n>0) &&
@@ -42,6 +60,7 @@
     let end=0;
     const used=new Set();
     for (const [id,s] of beats) {
+      checkAudio(s);
       const problem=why=>id+' · '+why;
       const r=s.range,m=s.motion,t=s.timing;
       ok([r.inFrame,r.outFrameExclusive,m.startFrame,m.settleFrame,m.holdUntilExclusive,t.stressFrame].every(int) &&
@@ -62,9 +81,16 @@
       }
       for (const key of s.cueIds){
         const c=cues.get(key);
-        ok(c&&!used.has(key)&&c.beatId===id&&c.eventFrame===m.settleFrame&&c.eventId==='settle'&&
-          c.source==='synth:contact'&&[c.gain,c.trim,c.transientOffset,c.tail].every(Number.isFinite)&&c.gain>=-60&&c.gain<=0&&
-          c.trim>=0&&c.transientOffset>=c.trim&&c.tail>0,problem('أعد مزامنة الصوت · Cue'));
+        ok(c && c.bus==='fx' && typeof c.source==='string' && Object.hasOwn(effects,c.source),
+          problem('استخدم مؤثرًا محليًا فقط · Use an approved FX cue'));
+        checkAudio(c);
+        const samples=f=>Math.round(f*48000*p.fps.den/p.fps.num);
+        ok(!used.has(key)&&c.beatId===id&&c.eventFrame===eventFrame(s,c)&&c.eventId===effects[c.source][0]&&
+          [c.license,c.attribution,c.handoff,c.envelope,c.ducking,c.review].every(Boolean)&&
+          [c.gain,c.trim,c.transientOffset,c.tail].every(Number.isFinite)&&c.gain>=-60&&c.gain<=0&&
+          c.trim>=0&&c.transientOffset>=c.trim&&c.tail<=10&&Math.round(c.tail*48000)>0&&
+          samples(c.eventFrame)+Math.round(c.tail*48000)<=samples(p.durationFrames),
+          problem('راجع توقيت المؤثر ومدته · Check cue and tail'));
         used.add(key);
       }
     }
@@ -83,7 +109,7 @@
       for(const k of ['inFrame','outFrameExclusive'])r.range[k]=move(r.range[k]);
       for(const k of ['startFrame','settleFrame','holdUntilExclusive'])r.motion[k]=move(r.motion[k]);
       r.timing.stressFrame=move(r.timing.stressFrame);
-      for(const c of p.cues)if(c.beatId===r.beatId)c.eventFrame=r.motion.settleFrame;
+      for(const c of p.cues)if(c.beatId===r.beatId)c.eventFrame=eventFrame(r,c);
     }
     p.durationFrames+=delta;
     return validate(p);
@@ -338,8 +364,14 @@
     if(!story&&s.intent==='result'){
       group(cx,footY,1,ease(sample(local,4,18)),()=>{
         rect(-287,-70,574,140,70,accent);
-        txt(s.script,35,0,58,white);
-        path('M-132 0H-198 M-172 -26L-198 0 -172 26',white,9);
+        c.font='700 58px "'+font+'", Arial, sans-serif';
+        const span=c.measureText(s.script).width;
+        const scale=Math.min(1,365/Math.max(1,span));
+        const labelSize=58*scale;
+        // A long CTA remains previewable. The renderer requests a shorter line.
+        const left=-(span*scale+102)/2;
+        txt(s.script,51,0,labelSize,white);
+        group(left,0,1,1,()=>path('M66 0H0 M26 -26L0 0 26 26',white,9));
       });
     }
     if(prod)txt(changed?'إغلاق محكم':'الغطاء والقاعدة',cx,footY,sq?42:50,ink);
@@ -350,5 +382,5 @@
     c.restore();
     return st;
   }
-  window.MDD={validate,retime,draw,state,ease,audio:p=>p.cues};
+  window.MDD={validate,retime,draw,state,ease,effects,eventFrame,audio:p=>p.cues};
 })();

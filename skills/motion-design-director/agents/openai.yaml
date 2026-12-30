@@ -1,4 +1,4 @@
 interface:
   display_name: "Motion Design Director"
-  short_description: "Direct, edit and verify motion graphics for any brand"
-  default_prompt: "Use $motion-design-director to turn my brief, assets and narration into an original video with editable source and a reviewed export."
+  short_description: "Direct, animate and review music-free video for any brand"
+  default_prompt: "Use $motion-design-director to turn my brief and assets into a music-free video using purposeful sound effects with editable source and a reviewed export."

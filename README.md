@@ -6,6 +6,17 @@ Plan, edit and review original videos from the brief through a verified export. 
 
 [الدليل العربي](#دليل-الاستخدام) · [Skill](skills/motion-design-director/SKILL.md) · [Sample briefs](examples/briefs.md) · [Production worksheet](skills/motion-design-director/templates/production.md)
 
+## Music-free by design · مؤثرات بدون موسيقى
+
+Use movement, deliberate holds and physical sound to tell the story. The planner offers **Silence, Contact, Click, Paper and Air pass** per scene. Adjust the gain and apply. Muting the preview leaves the saved edit intact. Choose Silence to remove a cue. Use speech only when supplied for the edit or requested.
+
+في مخطّط المشاهد افتح «تعديل المشهد والمؤثر الصوتي»، واختر المؤثر ومستواه واضغط «تطبيق التعديل». كتم المعاينة ما يحذف المؤثر من الملف. إذا تبي المشهد صامت اختر «صمت». نسخة التسليم تستبعد الموسيقى حتى لو كانت مدمجة في قالب أو مسار مكتوم.
+
+- [Motion recipes](skills/motion-design-director/references/motion-recipes.md) and [camera and transitions](skills/motion-design-director/references/camera-transitions.md) cover Arabic typography, physical contact, UI, mapping, architecture and camera continuity.
+- [PromptsMotion studies](skills/motion-design-director/references/promptsmotion.md) and [retention](skills/motion-design-director/references/retention.md) help compare two openings and test the proof muted.
+- [ChatCut with Codex](skills/motion-design-director/references/chatcut.md) explains local project selection, credit checks, timeline assembly and offline handoff. The exporter creates an edit sheet and an optional effects stem. Native editing requires a connected local Desktop session.
+- [Render checks](skills/motion-design-director/references/quality-gate.md) cover file measurements, complete listening, source integrity and the 100-point review.
+
 ## Start a project
 
 For clients that accept skill ZIPs, import the download above directly. The full repository archive also includes development files.
@@ -76,6 +87,20 @@ python scripts/render.py "../object/plan.json" "../geometry.mp4"
 python scripts/adapters.py "../chosen/plan.json" "../engine-projects"
 ```
 
+### Local effects and handoff
+
+From the skill folder, run with new output directories. The first command creates the built-in product study, the next replaces its impact with a quieter click. The handoff uses only Python 3.10+ and local files. The optional movie example needs Node, @napi-rs/canvas, FFmpeg and appropriate local fonts. The audit needs FFmpeg and ffprobe. The default renderer still uses Playwright and Chromium.
+
+```sh
+python scripts/director.py new "../latch" --demo product
+python scripts/director.py edit "../latch/plan.json" "../r2" --beat b-01 --sfx click --gain -14
+python scripts/chatcut_handoff.py "../r2/plan.json" "../edit-sheet"
+python scripts/render.py "../r2/plan.json" "../latch-r2.mp4" --canvas-backend node
+python scripts/render_audit.py "../latch-r2.mp4" --size 1080x1920 --fps 30 --frames 240 --audio active
+```
+
+The auditor measures streams, timing, loudness and true peak. To verify music-free content, review all source tracks and listen to the complete export. No installation, hosted service or billing action is performed by these commands.
+
 ### Maintainers
 
 From the repository root run these standard-library checks. The smoke test packages twice, compares SHA-256 and payloads, then unpacks under an Arabic name with spaces and tests Python calls without site packages. Use a fresh external directory with --out to retain the unpacked trial.
@@ -83,6 +108,8 @@ From the repository root run these standard-library checks. The smoke test packa
 ```sh
 python tools/check.py
 python tools/test_director.py
+python tools/test_handoff.py
+python tools/test_effects.py
 python tools/check.py --package
 python tools/smoke_zip.py
 ```

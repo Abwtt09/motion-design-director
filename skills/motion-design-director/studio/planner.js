@@ -28,7 +28,10 @@
     script: ['المشاهد','Scenes'], keyword: ['كلمة التركيز','Focus word'],
     seekStress: ['اعرض إطار التأكيد','Go to the stress frame'], proof: ['الدليل البصري','Visual proof'],
     locks: ['قفل القرار','Lock decisions'], visual: ['التصميم','Visual'], copy: ['النص','Copy'], time: ['التوقيت','Timing'],
-    fineTune: ['تعديل النص والمدة والتقريب','Edit script, duration and zoom'],
+    fineTune: ['تعديل المشهد والمؤثر الصوتي','Edit scene and sound effect'],
+    sfx: ['المؤثر الصوتي','Sound effect'], gain: ['المستوى (dB)','Gain (dB)'],
+    silent: ['صمت','Silence'], thud: ['تلامس','Contact'], click: ['نقرة','Click'],
+    paper: ['ورق','Paper'], air: ['مرور هواء','Air pass'], multi: ['عدة مؤثرات','Layered FX'],
     line: ['جملة السكربت','Script line'], frames: ['المدة بالإطارات','Frames'], zoom: ['التقريب %','Zoom %'],
     apply: ['تطبيق التعديل','Apply edits'], shot: ['المشهد','Scene'], sequence: ['التسلسل','Sequence'],
     guides: ['الأمان','Guides'], safe: ['حدود إرشادية تقريبية للمراجعة','Approximate safe area for review'],
@@ -53,7 +56,7 @@
     recommended: ['نوصي به','Recommended'], missing: ['يلزم أصل','Missing asset'],
     verify: ['تحقّق من الدليل','Verify fact'], local: ['رسم محلي','Local drawing'],
     preview: ['معاينة تقريبية · Canvas','Approximate preview · Canvas'],
-    silence: ['صمت مقصود','Intentional silence'], soundTest: ['نبضة اختبارية','Test impact'],
+    silence: ['صمت مقصود','Intentional silence'], soundTest: ['مؤثرات محلية','Local FX'],
     noAudio: ['تعذّر تشغيل الصوت. راجع إعدادات المتصفح.','Sound unavailable. Check browser settings.'],
     noteHint: ['وش تحب يتغيّر في هذا المشهد؟','What should change in this scene?'],
     bad: ['لم ينجح التعديل. راجع البيانات وأعد المحاولة.','Change rejected. Check the data and try again.'],
@@ -159,7 +162,7 @@
           check(same(s.range,updated.range) && same(s.timing,updated.timing) && same(plan.fps,next.fps) &&
             ['startFrame','settleFrame','holdUntilExclusive'].every(name => s.motion[name] === updated.motion[name]) &&
             same(s.cueIds,updated.cueIds) && s.cueIds.every(id =>
-              plan.cues.find(c=>c.cueId===id).eventFrame === next.cues.find(c=>c.cueId===id).eventFrame));
+              same(plan.cues.find(c=>c.cueId===id),next.cues.find(c=>c.cueId===id))));
         }
       }
     }
@@ -298,6 +301,11 @@
     $('copyInput').disabled = $('wordInput').disabled = scene.locked.copy;
     $('lengthInput').disabled = scene.locked.timing || scene.timing.source === 'recorded';
     $('zoomInput').disabled = scene.locked.visual;
+    const cues = plan.cues.filter(c=>c.beatId===scene.beatId);
+    $('sfx').value = cues.length>1 ? 'multi' : cues[0]?.source || 'none';
+    $('sfx').disabled = $('lengthInput').disabled || cues.length>1;
+    $('gain').value = cues[0]?.gain ?? -12;
+    $('gain').disabled = $('sfx').disabled || !cues.length;
     for (const el of all('[data-lock]')) {
       const locked = scene.locked[el.dataset.lock];
       icon(el,locked?'lock':'open');
@@ -372,14 +380,25 @@
   }
   function impact(cue) {
     if (muted || !audioContext) return;
-    const ac = audioContext, sr = ac.sampleRate;
-    const buffer = ac.createBuffer(1,Math.ceil(sr*Math.min(.24,cue.tail)),sr);
-    const data = buffer.getChannelData(0);
-    let seed = 57, low = 0;
+    // Match scripts/foley.py at its source rate. The browser handles resampling.
+    const ac = audioContext, sr = 48000;
+    const buffer = ac.createBuffer(1,Math.round(sr*cue.tail),sr);
+    const data = buffer.getChannelData(0), gain = 10**(cue.gain/20);
+    let seed = 57, body = 0;
     for (let i=0;i<data.length;i++) {
       seed = seed*16807 % (2**31 - 1);
-      low += .31*(seed/(2**30) - 1 - low);
-      data[i] = low * Math.exp(-65*i/sr) * 10**(cue.gain/20);
+      const raw = seed/2**30 - 1, t = i/sr;
+      body += .14*(raw-body);
+      const edge = raw-body;
+      let value;
+      switch (cue.source) {
+        case 'synth:contact': value=.34*edge*Math.exp(-390*t)+1.15*body*Math.exp(-39*t); break;
+        case 'synth:click': value=.78*edge*Math.exp(-265*t); break;
+        case 'synth:paper': value=(.30*edge+.32*body)*Math.exp(-13*t)*(.6+.4*Math.abs(raw)); break;
+        case 'synth:air': value=.9*body*Math.sin(Math.PI*i/data.length)**2; break;
+        default: return;
+      }
+      data[i] = value*gain*Math.min(1,(data.length-i)/48);
     }
     const source = ac.createBufferSource();
     source.buffer = buffer;
@@ -431,6 +450,31 @@
       return true;
     } catch(e) { problem(e); return false; }
   }
+  function editEffect(next,s,changes) {
+    if ($('sfx').disabled) return;
+    const prev = next.cues.find(c=>c.beatId===s.beatId);
+    const source = $('sfx').value, gain = $('gain').valueAsNumber;
+    if ((prev?.source || 'none') === source && (!prev || prev.gain===gain)) return;
+    const oldLabel = prev ? prev.source+' '+prev.gain+' dB' : t('silent');
+    const label = source==='none' ? t('silent') : source+' '+gain+' dB';
+    changes.push(t('sfx')+' · '+oldLabel+' → '+label);
+    next.cues = next.cues.filter(c=>c.beatId!==s.beatId);
+    s.cueIds = [];
+    if (source==='none') return;
+    const [eventId,tail,envelope] = MDD.effects[source];
+    const base = 'fx-'+s.beatId.slice(0,80);
+    let cueId = prev?.cueId || base;
+    for(let n=1;next.cues.some(c=>c.cueId===cueId);n++) cueId=base+'-'+n;
+    const cue = prev?.source===source ? {...prev,gain,review:'pending'} : {
+      cueId, beatId:s.beatId, eventId, source, bus:'fx', envelope, tail, gain,
+      eventFrame:MDD.eventFrame(s,{eventId}), transientOffset:0, trim:0, review:'pending',
+      license:'original noise synthesis', attribution:'self', handoff:'recipe included',
+      ducking:'check against speech'
+    };
+    next.cues.push(cue);
+    s.cueIds = [cueId];
+  }
+  $('sfx').oninput = () => { $('gain').disabled = $('sfx').value==='none'; };
   function applyEdits() {
     if (!pending) return true;
     if (!$('changes').reportValidity()) return false;
@@ -449,6 +493,7 @@
       diff('line',scene.script,s.script=$('copyInput').value);
       diff('zoom',Number((scene.motion.zoom*100).toFixed(6)),Number((zoom*100).toFixed(6)));
       if (!scene.locked.visual) s.motion.zoom=zoom;
+      editEffect(next,s,changes);
       if (!changes.length) { pending=false; status(); return true; }
       return change(next,s.timing.stressFrame,s.beatId+'\n'+changes.join('\n'));
     } catch (e) { problem(e); return false; }
@@ -593,7 +638,7 @@
   $('mute').onclick = async () => {
     muted=!muted;
     audioLabel();
-    if (!muted && MDD.audio(plan).length) {
+    if (!muted) {
       try {
         audioContext ||= new AudioContext();
         await audioContext.resume();

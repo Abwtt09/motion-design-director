@@ -40,7 +40,7 @@ svg:not(.defs,.mark) {
 .defs { position: absolute; height: 0; width: 0; overflow: hidden }
 [hidden] { display: none !important }
 button:not(:disabled):hover, a:hover, select:hover { background: var(--fill); border-color: var(--line) }
-:is(button,input,textarea):disabled { opacity: .52; cursor: not-allowed }
+:is(button,input,textarea,select):disabled { opacity: .52; cursor: not-allowed }
 :is(input:not([type=range]),textarea,select) { border-color: var(--line); background: var(--card) }
 textarea,input { width: 100%; display: block; resize: vertical; color: var(--ink) }
 :focus-visible { outline: 3px solid #3c79df; outline-offset: 3px }
@@ -116,7 +116,8 @@ summary:hover { color: var(--blue) }
 #changes, #changes label { display: grid; gap: 5px }
 #changes { margin-top: 8px; gap: 10px }
 .numbers { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
-.numbers input { min-width: 0 }
+.numbers input, .numbers select, .numbers label { min-width: 0 }
+#sfx { width: 100% }
 #delta:not(:empty) { margin-top: 12px; color: var(--ok); font-size: .87rem; white-space: pre-wrap }
 .tabs { padding: 3px; border: 1px solid var(--line); background: var(--fill); border-radius: 9px; gap: 2px }
 .tabs button { min-height: 32px; padding-block: 4px; color: var(--dim) }

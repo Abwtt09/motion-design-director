@@ -9,7 +9,8 @@ Version · target format · source and export paths · inspected range · viewin
 - Confirm the owner, active palette, typography, logo, language, exact CTA and contact against this brief. Check rendered frames, audio, captions and packaged files for carryover.
 - Confirm assets, claim sources, rights, units, disclaimers and all required localizations.
 - Record opening, transition starts/mids/ends, holds, peak motion, final frame and full-speed playback. Record phone-size and sound-off checks separately from physical-device listening.
-- Score 0–4 each for hook, art direction, composition, motion, pacing, sound, originality. Record evidence, total /28 and every hard failure. Mark unavailable checks unverified.
+- Check source audio, templates, inactive tracks and exported audio for music. Record the chosen effects and sync frames, intentional silence, speech authorization, full listening evidence and any unverified range.
+- Use the [rubric](../references/quality-gate.md). Record originality /10, art /10, story /10, composition and type /10, motion /15, camera /10, pacing /10, sound /10, engagement /5, technical /10. Target 90/100. Leave the total pending for missing evidence. Flag every hard failure regardless of score.
 - Approve only on the quality gate. State provisional / blocked / approved, remaining limits, source reopen or relink check and exported file playback. Planning alone never certifies a final render.
 
 ## Comparison and recovery

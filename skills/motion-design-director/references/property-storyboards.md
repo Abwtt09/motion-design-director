@@ -1,6 +1,6 @@
 # Property-specific storyboards
 
-These are adaptable narrative structures, not rigid templates. Place exact beats against the voiceover, not arbitrary second marks. Full property tours can run 50–60s when appropriate. shorter educational clips or brand introductions may need far fewer beats. Use only scenes justified by the brief. For each shot specify the dominant visual, exact on-screen words, camera motion, secondary accents, transition, SFX, and fact/asset source.
+These are adaptable narrative structures, not rigid templates. Time motion to visible evidence, real actions or supplied speech. Use only non-musical effects or silence around any approved speech. Full property tours can run 50–60s when appropriate. Shorter educational clips or brand introductions may need far fewer beats. Use only scenes justified by the brief. For each shot specify the dominant visual, exact on-screen words, camera motion, secondary accents, transition, SFX, and fact/asset source.
 
 ## 1. Land / plot
 1. Hook: open directly on an aerial geography or original hero visualization that communicates what makes this specific plot attractive. Show a verified position or clearly conceptual diagram. Use an immediate visual reveal instead of a static introductory logo slide.

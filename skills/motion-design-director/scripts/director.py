@@ -14,6 +14,24 @@ LAYOUTS = {"mail", "question", "route", "desk", "ledger", "orbit", "receipt", "s
            "puck", "section", "focus", "pair", "steps", "pin", "price", "detail", "action"}
 
 
+# A sparse set of noise-only one-shots. No clocks, loops or uploaded audio.
+EFFECTS = {
+    "synth:contact": ("settle", .24, "damped impact"),
+    "synth:click": ("settle", .05, "short dry switch"),
+    "synth:paper": ("settle", .16, "paper friction"),
+    "synth:air": ("start", .28, "single air pass"),
+}
+
+
+def event_frame(scene, event):
+    return scene["motion"][{"settle": "settleFrame", "start": "startFrame"}[event]]
+
+
+def check_audio(row):
+    require(not any(k.lower() in {"music", "bgm", "soundtrack", "musictracks"}
+                    for k in row), "Remove music tracks, including muted tracks")
+
+
 def require(test, message):
     if not test:
         raise ValueError(message)
@@ -193,6 +211,7 @@ def indexed(rows, key):
 
 
 def validate(p, directory=None):
+    check_audio(p)
     require(type(p["schemaVersion"]) is int and p["schemaVersion"] == 1, "Update schemaVersion")
     require(p["projectId"] == p["brand"]["projectId"] and p["projectId"], "Foreign brand or project")
     require(isinstance(p["scenes"], list) and p["scenes"], "Add scenes")
@@ -206,6 +225,9 @@ def validate(p, directory=None):
     require(all(re.fullmatch("#[0-9a-fA-F]{6}", p["design"][k]) for k in ("paper", "ink", "accent")), "palette")
     assets, facts = indexed(p["assets"], "id"), indexed(p["facts"], "id")
     for asset in assets.values():
+        check_audio(asset)
+        require(all(str(asset.get(k, "")).lower() not in {"music", "bgm", "soundtrack"}
+                    for k in ("type", "kind", "bus")), "Remove music assets")
         st = asset["status"]
         require(st in ("generated", "missing", "linked"), asset["id"])
         if st == "linked":
@@ -222,6 +244,7 @@ def validate(p, directory=None):
     end = 0
     linked = []
     for bid, s in scenes.items():
+        check_audio(s)
         a, b = s["range"]["inFrame"], s["range"]["outFrameExclusive"]
         require(integer(a) and integer(b) and end == a < b, bid+" repair timeline boundary")
         end = b
@@ -243,16 +266,26 @@ def validate(p, directory=None):
             require(all(k in facts and facts[k]["status"] != "unresolved" for k in obj["factIds"]), bid+" verify fact")
         for key in s["cueIds"]:
             c = cues[key]
-            require(all(c[k] for k in ("license","attribution","handoff","bus","envelope","ducking","review"))
-                    and 0 < c["tail"] <= 10 and c["beatId"] == bid and c["eventId"] == "settle" and c["eventFrame"] == y
-                    and c["source"] == "synth:contact" and -60 <= c["gain"] <= 0, bid+" resync cue")
+            check_audio(c)
+            require(isinstance(c["source"], str) and c["source"] in EFFECTS and c["bus"] == "fx",
+                    bid+" use an approved FX cue")
+            event = EFFECTS[c["source"]][0]
+            require(all(c[k] for k in ("license","attribution","handoff","envelope","ducking","review"))
+                    and all(type(c[k]) in (int, float) for k in ("tail","gain","transientOffset","trim"))
+                    and 0 <= c["trim"] <= c["transientOffset"] and 0 < c["tail"] <= 10
+                    and c["beatId"] == bid and c["eventId"] == event and integer(c["eventFrame"])
+                    and c["eventFrame"] == event_frame(s, event)
+                    and -60 <= c["gain"] <= 0, bid+" resync cue")
+            available = nearest(Fraction(p["durationFrames"])/rate(p),48000) - nearest(Fraction(c["eventFrame"])/rate(p),48000)
+            require(0 < nearest(c["tail"],48000) <= available, bid+" cue tail exceeds timeline")
             cue_samples(y, rate(p), c["transientOffset"], c["trim"])
             linked.append(key)
     require(sorted(linked) == sorted(cues) and scenes and end == p["durationFrames"], "cue links or duration")
     return p
 
 
-def revise(plan, bid, *, length=None, entry=None, zoom=None, choice=None, copy=None, hold=False):
+def revise(plan, bid, *, length=None, entry=None, zoom=None, choice=None, copy=None,
+           hold=False, sfx=None, gain=None):
     p = deepcopy(plan)
     edits = []
     scenes = indexed(p["scenes"], "beatId")
@@ -281,7 +314,7 @@ def revise(plan, bid, *, length=None, entry=None, zoom=None, choice=None, copy=N
                     change(r[label], k, move(r[label][k]), label)
             for c in p["cues"]:
                 if c["beatId"] == bid:
-                    change(c, "eventFrame", r["motion"]["settleFrame"], c["cueId"])
+                    change(c, "eventFrame", event_frame(r,c["eventId"]), c["cueId"])
         change(p, "durationFrames", p["durationFrames"]+delta, "timeline")
     bid = s["beatId"]
     locks = s["locked"]
@@ -291,8 +324,12 @@ def revise(plan, bid, *, length=None, entry=None, zoom=None, choice=None, copy=N
         require(not locks["copy"], bid+" unlock copy first")
         change(s, "script", copy, "text")
     if entry is not None:
-        require(not locks["timing"] and integer(entry) and entry >= 0, bid+" check entry duration and timing lock")
+        require(not locks["timing"] and s["timing"]["source"] != "recorded" and integer(entry) and entry >= 0,
+                bid+" check entry duration and timing lock")
         change(s["motion"], "startFrame", s["motion"]["settleFrame"]-entry, "motion")
+        for c in p["cues"]:
+            if c["beatId"] == bid and c["eventId"] == "start":
+                change(c, "eventFrame", s["motion"]["startFrame"], c["cueId"])
     if zoom is not None:
         change(s["motion"], "zoom", zoom, "camera")
     if hold:
@@ -300,6 +337,38 @@ def revise(plan, bid, *, length=None, entry=None, zoom=None, choice=None, copy=N
         change(s["motion"], "holdTitle", True, "title")
     if choice is not None:
         change(s, "selectedOptionId", choice, "design")
+    if sfx is not None or gain is not None:
+        require(not locks["timing"] and s["timing"]["source"] != "recorded", bid+" locked or recorded cue")
+        current = [c for c in p["cues"] if c["beatId"] == bid]
+        require(len(current) <= 1, "Preserve layered cues. Edit individual entries in JSON.")
+        prev = current[0] if current else None
+        source = ("synth:"+sfx if sfx else prev["source"] if prev else None)
+        require(source in EFFECTS or sfx == "none", "Choose a sound effect first")
+        require(gain is None or (sfx != "none" and -60 <= gain <= 0), "FX gain must be -60 to 0 dB")
+        if sfx == "none":
+            nxt = []
+        elif prev and prev["source"] == source:
+            nxt = [dict(prev, gain=prev["gain"] if gain is None else gain)]
+        else:
+            event, tail, envelope = EFFECTS[source]
+            cid = prev["cueId"] if prev else "fx-"+bid[:80]
+            if not prev:
+                used = {c["cueId"] for c in p["cues"]}
+                for n in range(1, len(used)+2):
+                    if cid not in used:
+                        break
+                    cid = "fx-"+bid[:80]+"-"+str(n)
+            nxt = [dict(cueId=cid, beatId=bid, eventId=event, source=source,
+                        license="original noise synthesis", attribution="self", handoff="recipe included",
+                        bus="fx", gain=gain if gain is not None else prev["gain"] if prev else -12,
+                        envelope=envelope, eventFrame=event_frame(s,event), transientOffset=0,
+                        trim=0, tail=tail, ducking="check against speech", review="pending")]
+        if current != nxt:
+            if nxt:
+                nxt[0]["review"]="pending"
+            edits.append(dict(beatId=bid, property="fx", before=current, after=nxt))
+            p["cues"] = [c for c in p["cues"] if c["beatId"] != bid]+nxt
+            s["cueIds"] = [c["cueId"] for c in nxt]
     if edits:
         p["revision"] += 1
         p.setdefault("history", []).append(dict(revision=p["revision"], changes=edits))
@@ -363,6 +432,8 @@ def main():
             cmd.add_argument("--zoom", type=float)
             cmd.add_argument("--hold-title", action="store_true")
             cmd.add_argument("--copy")
+            cmd.add_argument("--sfx", choices=["none", *(k.split(":")[1] for k in EFFECTS)])
+            cmd.add_argument("--gain", type=float, help="One-shot gain, -60 to 0 dB")
     args = parser.parse_args()
     if args.cmd == "validate":
         p = load(args.plan)
@@ -370,7 +441,7 @@ def main():
         return
     if args.cmd == "edit":
         p = revise(load(args.plan), args.beat, choice=args.choice, length=args.length, entry=args.entry,
-                   zoom=args.zoom, copy=args.copy, hold=args.hold_title)
+                   zoom=args.zoom, copy=args.copy, hold=args.hold_title, sfx=args.sfx, gain=args.gain)
         print(encode(p.get("history", [])[-1:]))
     elif args.from_plan:
         p = load(args.from_plan)
