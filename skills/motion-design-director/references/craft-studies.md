@@ -2,6 +2,10 @@
 
 Treat references as observations and editorial prompts. Use original compositions and authorized assets. Never reuse footage, voices, music, logos or a creator's shot sequence. Keep style study independent of the commissioning identity.
 
+## Ghaith · Architectural flyover
+
+[Instagram reel DhlPonLRXjc](https://www.instagram.com/reel/DhlPonLRXjc/) · The [timed visual study and projection workflow](villa-flight.md) covers a facade, a dimmed neighborhood, site measurements, overhead feature labels and a return at dusk. Use it when a single camera move explains the spatial relationship.
+
 ## TRQ Agency AI · Arabic editorial motion
 
 [Instagram reel Dhj6Dp2pzj1](https://www.instagram.com/reel/Dhj6Dp2pzj1/) · See the [timed visual study and original exercise](arabic-editorial.md) for linked type and object motion, a presenter-safe layout, selective emphasis and an equal-scale comparison. Use this study for Arabic motion briefs and reference-led revisions.

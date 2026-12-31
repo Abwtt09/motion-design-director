@@ -12,6 +12,12 @@ Plan, edit and review original videos from the brief through a verified export. 
 
 > استخدم $motion-design-director ومرجع TRQ. صمّم لقطة عربية تشرح الفكرة بالحركة. حدّد وش يتغيّر ووش يبقى ثابت، وخلّني أشوف النتيجة بوضوح على الجوال. راجعها بدون صوت قبل إضافة المؤثرات فقط.
 
+## من واجهة الفيلا إلى المسقط العلوي
+
+يشرح [تحليل حركة الكاميرا](skills/motion-design-director/references/villa-flight.md) كيف تبقى القياسات في موضعها أثناء صعود الكاميرا، وكيف تخفّ إضاءة الحي وتظهر تفاصيل البيت قبل العودة للواجهة عند الغروب. تحوّل [أداة الإسقاط](skills/motion-design-director/studio/spatial.js) إحداثيات المجسّم إلى نقاط على الشاشة.
+
+> استخدم مرجع غيث للفيلا. ابدأ من الواجهة وارتفع إلى المسقط، وثبّت كل قياس على حدوده وكل تسمية على موقعها. اعتمد المخطط المرفق، واترك أي معلومة ناقصة. ارجع لنفس الواجهة وقت الغروب، واستخدم مؤثرات صوتية فقط.
+
 ## Music-free by design · مؤثرات بدون موسيقى
 
 Use movement, deliberate holds and physical sound to tell the story. The planner offers **Silence, Contact, Click, Paper and Air pass** per scene. Adjust the gain and apply. Muting the preview leaves the saved edit intact. Choose Silence to remove a cue. Use speech only when supplied for the edit or requested.

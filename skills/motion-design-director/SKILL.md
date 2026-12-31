@@ -25,7 +25,7 @@ Work in the user's language. Preserve the current project. Design an original vi
 2. Reset identity on each deliverable. Identify the commissioning brand from this brief or verified project. A reference, client mention, location, sector or previous job cannot select a brand. Load only the matching profile. Check identity, fonts, colors, copy, contacts, logos and CTA again at delivery.
    - For the fictional demo owner Studio Parcel Nine only, use the [sample profile](brands/studio-parcel-nine.md).
    - For any other owner use its own approved project profile or a blank [profile template](templates/brand.md). Keep missing fields empty. Propose provisional art direction separately.
-3. Select a story by [project type](references/project-types.md). For real estate and architecture use [property storyboards and maps](references/property-storyboards.md) and [ten spatial components](references/real-estate-components.md). For short-form openings, analytics or recuts use [viewer retention](references/retention.md).
+3. Select a story by [project type](references/project-types.md). For real estate and architecture use [property storyboards and maps](references/property-storyboards.md) and [ten spatial components](references/real-estate-components.md). For architectural flyovers, elevation-to-plan moves, aerial dimensions or dusk reveals, follow the [villa camera study](references/villa-flight.md). Verify world-space anchors, occlusion and the source of each measurement. For short-form openings, analytics or recuts use [viewer retention](references/retention.md).
 
 ## Direct and execute
 
