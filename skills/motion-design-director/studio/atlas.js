@@ -73,7 +73,9 @@ function draw(canvas,id,progress,lang='ar',quiet=false,options={}){
   const fade=(a,fn)=>layer(()=>{c.globalAlpha=clamp(a);fn()});
   const rule=(x,y,X,Y,k=tint,w=3)=>path([[x,y],[X,Y]],k,w);
   const ring=(x,y,r,k=ink,w=4,f=1)=>{
-    c.beginPath();c.arc(x,y,r,-tau/4,tau*(f-.25));c.strokeStyle=k;c.lineWidth=w;c.stroke();
+    // Some canvas backends drop a full circle starting at a negative angle.
+    const start=tau*.75;
+    c.beginPath();c.arc(x,y,r,start,start+tau*f);c.strokeStyle=k;c.lineWidth=w;c.stroke();
   };
   const tick=(x,y,k=paper)=>path([[x-20,y],[x-6,y+14],[x+23,y-15]],k,8);
   const pin=(x,y)=>{path([[x-26,y-30],[x,y],[x+26,y-30]],hot);dot(x,y-42,29);dot(x,y-42,12,paper)};
@@ -669,4 +671,3 @@ const api={entries,draw,ease,overlap,rebound,launch,wiggle,contour};
 if(typeof module!=='undefined')module.exports=api;
 if(typeof window!=='undefined')window.MotionAtlas=api;
 })();
-

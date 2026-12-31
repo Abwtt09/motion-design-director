@@ -1,6 +1,6 @@
 # Local rendering paths
 
-Respect an existing project’s engine, lockfile, media clocks and license. Check local versions and command help before choosing flags. For a new web composition try HyperFrames if installed. Keep a requested engine explicit in the report, including any tests blocked by missing dependencies. Planning and project generation use Python 3.10+ alone.
+Respect an existing project’s engine, lockfile, media clocks and license. Check local versions and command help before choosing flags. For a new web composition try HyperFrames if installed. Use [ChatCut Desktop](chatcut.md) for editable editorial assembly when connected. Keep the master and reusable sources on the editing machine. Keep a requested engine explicit in the report, including any tests blocked by missing dependencies. Planning and project generation use Python 3.10+ alone.
 
 | Path | What it can do | Limit and handoff |
 |---|---|---|
@@ -9,6 +9,12 @@ Respect an existing project’s engine, lockfile, media clocks and license. Chec
 | Remotion | One named Sequence per beat, a frame-driven canvas and an optional full-timeline audio layer. | Requires a licensed local Remotion 4 setup with matching versions, React, React DOM and its browser. Edit the generated canvas content in the plan and drawing source. Studio treats a shot as one canvas. |
 | NLE / compositor | Keep production footage, source in/out, captions, color and mix editable. Import generated passes at the project rate. | Relink local originals and compare the event frame and handles. Preserve a locked shot in its native project. |
 | 3D | Render new views, occlusion, lighting and contact from the actual model in its licensed application. | Without geometry use an honestly labeled diagram or an existing camera angle. A canvas product study is an orthographic illustration. |
+
+## Select a handoff per shot
+
+For keyed mattes and editable titles, retain After Effects or Fusion layers. For timecoded dialogue and color, preserve source handles and the native Premiere, Resolve or ChatCut timeline. For a measured orbit use a Blender scene or a Three.js camera with verified geometry. In GSAP drive a paused timeline from the exact local frame. For HTML, SVG, CSS and Canvas use local fonts, explicit transforms and seekable progress. Bake stochastic WebGL simulations with fixed seeds where an exact seek is needed. FFmpeg can inspect, trim, transcode and mux verified renders. Never discard the only editable source.
+
+Lock a shared FPS, frame origin and color space before exchange. Test one transition, one Arabic label and one action sound across engines before full export. Compare the landmark position, first/last visible frames, transparency edges, drift, speech alignment and cue gain. Assign audio to one owner and avoid adding the same effect twice. Use [technical checks](quality-gate.md) on the assembled master.
 
 ## Generate from the saved decision
 

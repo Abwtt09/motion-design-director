@@ -36,4 +36,3 @@ The arguments are canvas, ID, local progress including hold, language, quiet fla
 - Transition overlaps count raw shared frames only. Hard cuts spend no overlap even though the board includes entry and exit handles. A scene's short hold is for inspection. Retime actual copy to the approved reading window.
 - All drawings are synthetic and silent. Cue fields describe optional production decisions. Speaker reserves mark layout space. Camera diagrams illustrate projected relationships. Use real views for new angles, verified data for maps or comparisons and an approved font for delivery. Do not transfer study colours, wording or measurements into a client identity.
 - Canvas is the gallery preview engine. The engine filter tests preview availability for **these definitions**. Separate project adapters do not establish atlas-wide rendering support. Recheck chosen shots at delivery scale and speed in the requested renderer.
-

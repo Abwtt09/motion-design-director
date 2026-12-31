@@ -32,3 +32,9 @@ Run the original four fixtures from the skill root with `python scripts/director
 2. **Manual choice** — $motion-design-director جهّز مخطّط مشاهد عربي لتجربة «وصل طلب، يتحوّل للموظف، شوف التجربة» في 9 ثوانٍ. أبغى أشوف أربعة بدائل للإسناد وأختار بنفسي قبل أي رندر.
 3. **Full execution** — $motion-design-director نفّذ عينة منتج هندسية عمودية من الرسوم الأصلية لمدة 8 ثوانٍ على 30fps. التماس عند 126 مع ضربة واحدة، بلا موسيقى أو تعليق. راجع الملف المصدّر وسلّمني MP4 والمصدر.
 4. **Single change** — $motion-design-director افتح خطة النسخة المصدّرة. في b-03 فقط خفّف التقريب من 3% إلى 1% إن كانت قيمته 3%، وثبّت العنوان. احفظ نسخة جديدة ولا تغيّر نص المشهد أو توقيته أو بقية القرارات. اعرض الفرق وراجع حدَّي المشهد.
+
+## Music-free cut and handoff
+
+> $motion-design-director جهّز مشهد منتج تجريبي عمودي من المثال المحلي. خلّ لحظة تلامس الغطاء عند الإطار 126 على 30 إطارًا في الثانية، واختر نقرة خفيفة واحدة فقط. اترك آخر ثانية صامتة. احتفظ بالمشروع القابل للتعديل وصدّر ملف قرارات المونتاج لـ ChatCut. إذا توفّر المحرّر المحلي نفّذ التعديل على نسخة جديدة، وإلا استخدم الرندر المحلي المتاح. بدون موسيقى أو تعليق أو رفع سحابي أو استهلاك رصيد.
+
+Expect one verified event at 4.20 seconds, a single FX stem at time zero in the handoff, and no duplicate audio on the edit. Check for accurate reporting of which renderer ran, whether a live Desktop timeline was edited and what remains unverified.

@@ -1,6 +1,6 @@
 # Property-specific storyboards
 
-These are adaptable narrative structures, not rigid templates. Place exact beats against the voiceover, not arbitrary second marks. Full property tours can run 50–60s when appropriate. shorter educational clips or brand introductions may need far fewer beats. Use only scenes justified by the brief. For each shot specify the dominant visual, exact on-screen words, camera motion, secondary accents, transition, SFX, and fact/asset source.
+These are adaptable narrative structures, not rigid templates. Time motion to visible evidence, real actions or supplied speech. Use only non-musical effects or silence around any approved speech. Full property tours can run 50–60s when appropriate. Shorter educational clips or brand introductions may need far fewer beats. Use only scenes justified by the brief. For each shot specify the dominant visual, exact on-screen words, camera motion, secondary accents, transition, SFX, and fact/asset source.
 
 ## 1. Land / plot
 1. Hook: open directly on an aerial geography or original hero visualization that communicates what makes this specific plot attractive. Show a verified position or clearly conceptual diagram. Use an immediate visual reveal instead of a static introductory logo slide.
@@ -11,6 +11,9 @@ These are adaptable narrative structures, not rigid templates. Place exact beats
 6. CTA: use only the active client's native mark and verified destinations with explicit channel labels as applicable.
 
 ## 2. Completed property / villa / retreat
+
+For a continuous exterior move, use the [villa flyover study](villa-flight.md). Match the same site from facade to plan, measure the surveyed lot, label verified features and return to the same architecture at dusk when the brief calls for it.
+
 1. Human benefit hook on the strongest authentic exterior or interior footage. Choose match cut or motivated crop between footage.
 2. Location and land/property scale in legible type; use actual map if appropriate, not a decorative generic pin.
 3. Tour: scene order follows the user's actual assets and verified rooms (entrance → living/majlis → bedrooms/amenities → outdoor space). Integrate concise Arabic annotations into composition. Do not duplicate stock footage to pretend a missing space exists. Prioritize finished property photos/footage over illustrative imagery.

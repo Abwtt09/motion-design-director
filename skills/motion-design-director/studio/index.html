@@ -91,6 +91,17 @@
               <label><span data-text="frames"></span><input id="lengthInput" type="number" min="1" required></label>
               <label><span data-text="zoom"></span><input id="zoomInput" type="number" step="any" required></label>
             </div>
+            <div class="numbers">
+              <label><span data-text="sfx"></span><select id="sfx">
+                <option value="none" data-text="silent"></option>
+                <option value="synth:contact" data-text="thud"></option>
+                <option value="synth:click" data-text="click"></option>
+                <option value="synth:paper" data-text="paper"></option>
+                <option value="synth:air" data-text="air"></option>
+                <option value="multi" data-text="multi" hidden disabled></option>
+              </select></label>
+              <label><span data-text="gain"></span><input id="gain" type="number" dir="ltr" step="any" min="-60" max="0" required></label>
+            </div>
             <button type="submit" class="solid" data-text="apply"></button>
           </form>
         </details>

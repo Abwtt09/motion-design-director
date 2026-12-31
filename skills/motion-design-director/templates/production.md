@@ -10,6 +10,16 @@ Goal and viewer change · audience · platform and overlays · runtime and forma
 |---|---|---|---|---|
 | | | | | |
 
+## Reference-led motion, when relevant
+
+| Observed moment and confidence | Original verb and object | What stays fixed | Before → contact → consequence | First clear reading interval | Effect or silence |
+|---|---|---|---|---|---|
+| | | | | | |
+
+## Audio and editing scope
+
+Music-free master and sources · intentional silence or action-led effects · speech supplied/requested · source or template audio exclusions · editor project ID / revision · local export route · paused paid or unavailable features.
+
 ## Creative Direction
 
 One truthful idea and proof · visual motif · hero · composition and scale · palette roles and type · light and materials · camera rule · rhythm and sonic texture · what to leave out · execution method and why.

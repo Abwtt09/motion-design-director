@@ -294,6 +294,24 @@ async function launch() {
       await click('#mute');
       await cross();
       assert.equal(await p.evaluate(()=>window.starts),1);
+      await p.locator('#sfx').selectOption('synth:air');
+      await p.locator('#gain').fill('-18.5');
+      await click('#changes button');
+      const air=await download('#export','air.json');
+      assert.equal(air.cues[0].source,'synth:air');
+      assert.equal(air.cues[0].gain,-18.5);
+      assert.equal(air.cues[0].eventFrame,air.scenes[0].motion.startFrame);
+      await click('#receipt');
+      await p.locator('#sfx').selectOption('none');
+      await click('#changes button');
+      const silent=await download('#export','silent.json');
+      assert.equal(silent.cues.length,0);
+      await click('#receipt');
+      await click('#undo');
+      assert.equal(await value('#sfx'),'synth:air');
+      await click('#timingLock');
+      assert(await p.locator('#sfx').isDisabled());
+      assert(await p.locator('#gain').isDisabled());
       await p.close();
       console.log('PASS · product cue moved F126 → F158, Web Audio started once when unmuted, zero muted. No listening claim.');
     }

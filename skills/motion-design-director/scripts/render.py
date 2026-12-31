@@ -1,4 +1,4 @@
-"""Optional Chrome/Playwright adapter. Input is validated data, never a web page."""
+"""Optional browser or Node Canvas adapter. Input is validated data, never a web page."""
 import argparse
 from pathlib import Path
 import shutil
@@ -16,6 +16,8 @@ def main():
     parser.add_argument("plan", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--frame", type=int, help="One exact frame, PNG")
+    parser.add_argument("--canvas-backend", choices=("browser", "node"), default="browser",
+                        help="Use local Playwright/Chromium (default) or @napi-rs/canvas (node)")
     args = parser.parse_args()
     p = load(args.plan)
     require(not p.get("planningOnly"), "Planning exercise. Create a production plan first.")
@@ -26,7 +28,7 @@ def main():
     require(not target.exists(), "Choose a new output filename")
     require(target.suffix.lower() == (".mp4" if frame is None else ".png"), "Expected .mp4 or --frame .png")
     require(frame is None or 0 <= frame < p["durationFrames"], "Outside plan")
-    require(shutil.which("node"), "Node and Playwright required")
+    require(shutil.which("node"), "Node.js required")
     if frame is None:
         require(shutil.which("ffmpeg"), "FFmpeg with libx264 required")
         require(not (p["width"] % 2 or p["height"] % 2), "Use even dimensions for YUV 420")
@@ -37,7 +39,8 @@ def main():
         data.write_text(encode(p), encoding="utf8")
         if p["cues"] and frame is None:
             write_mix(p, mix)
-        cmd = ["node", str(ROOT/"scripts"/"frames.cjs"), str(data), str(output), str(frame if frame is not None else -1)]
+        cmd = ["node", str(ROOT/"scripts"/"frames.cjs"), str(data), str(output),
+               str(frame if frame is not None else -1), args.canvas_backend]
         subprocess.run(cmd, check=True)
         require(output.stat().st_size, "No output")
         output.rename(target)

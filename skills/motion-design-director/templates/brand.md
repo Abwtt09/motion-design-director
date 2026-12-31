@@ -9,7 +9,7 @@ Start with empty fields. Keep drafts separate from approved values. Store privat
 | Logo files, variants, clear space | | |
 | Palette by role, light and dark pairs | | |
 | Licensed type families, weights and scripts | | |
-| Image treatment, spatial motif, motion and audio | | |
+| Image treatment, spatial motif, motion and non-musical effects | | |
 | Required disclosures and approved copy | | |
 | CTA, channel, exact destination, expiry | | |
 | Platform overlays and export variants | | |

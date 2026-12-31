@@ -22,15 +22,15 @@ def require(ok, note):
 
 
 TEMPLATES = {"studio/" + n for n in (
-    "index.html", "planner.css", "planner.js", "engine.js", "gallery.html",
+    "editorial.html", "spatial.js", "editorial.js", "index.html", "planner.css", "planner.js", "engine.js", "gallery.html",
     "gallery.js", "gallery.css", "atlas.js", "remotion.jsx", "hyperframes.html"
-)} | {"scripts/frames.cjs"}
-CODE = {"scripts/"+n+".py" for n in ("director", "contact_sheet", "foley", "study", "render", "adapters")}
+)} | {"scripts/frames.cjs", "scripts/editorial.cjs"}
+CODE = {"scripts/"+n+".py" for n in ("director", "contact_sheet", "foley", "study", "render", "adapters", "render_audit", "chatcut_handoff", "reference_compare")}
 HIDDEN = re.compile(r"(?:^|/)(?:\.|private|clients?|secrets?|credentials?|tokens?|node_modules|build|dist|renders|cache|backup)(?:/|\.|$)", re.I)
 
 
 def studies(content):
-    expected = {"DhVxvp0xsNi", "DgaG7PDI8bm", "DhDdFmAIh5X", "DgKneS2s-pc", "DhbFubuB-aX"}
+    expected = {"DhlPonLRXjc", "Dhj6Dp2pzj1", "DhVxvp0xsNi", "DgaG7PDI8bm", "DhDdFmAIh5X", "DgKneS2s-pc", "DhbFubuB-aX"}
     reels = re.findall(r"https://www\.instagram\.com/reel/([A-Za-z0-9_-]{11})/(?=\))", content)
     videos = re.findall(r"https://www\.youtube\.com/watch\?v=([A-Za-z0-9_-]{11})(?=\))", content)
     require(expected <= set(reels) and "7g9Qm1e00zU" in videos, "missing study id")
@@ -108,9 +108,26 @@ def check():
         require(all(token.lower() not in t.lower() for n, t in files.items() if n != SAMPLE), "sample palette leaked")
     component_count = len(re.findall(r"^\| \d+\.", files["references/real-estate-components.md"], re.M))
     require(component_count == 10, "property components")
-    require("24/28" in files["references/quality-gate.md"], "release threshold")
+    rubric = files["references/quality-gate.md"]
+    maxima = [int(v) for v in re.findall(r"^\| [^|]+ \| (\d+) \|", rubric, re.M)]
+    require("90/100" in rubric and "90/100" in files["templates/review.md"] and
+            len(maxima) == 10 and sum(maxima) == 100, "review rubric and threshold")
+    for name in ("SKILL.md", "references/sound.md", "references/quality-gate.md"):
+        require("no music" in files[name].lower(), f"missing music exclusion in {name}")
+    for name, body in files.items():
+        if name.endswith(".md"):
+            require(not re.search(r"optional music|duck licensed/background music|suitable licensed music|24/28", body, re.I),
+                    "obsolete audio or quality instruction in " + name)
     require("contact_sheet.py" in primary and "scripts/contact_sheet.py" in files, "sampler")
     studies(files["references/craft-studies.md"])
+    require("references/arabic-editorial.md" in edges["SKILL.md"] and
+            "studio/editorial.js" in edges["studio/editorial.html"] and
+            "Dhj6Dp2pzj1" in files["references/arabic-editorial.md"], "Arabic reel study and player")
+    flyover = "references/villa-flight.md"
+    require(all(flyover in edges[page] for page in
+                ("SKILL.md", "references/craft-studies.md", "references/property-storyboards.md")) and
+            "studio/spatial.js" in edges[flyover] and "DhlPonLRXjc" in files[flyover],
+            "architectural flyover study and camera projection")
     sound = files["references/sound.md"]
     for host in ("kenney.nl", "sheetwise.itch.io", "untamedpixels.itch.io", "mixkit.co", "pixabay.com", "freesound.org"):
         require("https://" + host + "/" in sound, f"missing sound source {host}")

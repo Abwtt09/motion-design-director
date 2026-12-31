@@ -39,7 +39,7 @@ These are suggested starting curves, not measurements of the reference clips.
 ## 4. Narration and sound
 - Listen to supplied narration, timestamp semantic clauses and emphasized words. Make the most revealing motion align with the stressed word, not merely the beginning of a scene. Allow readable holds between accents. Do not force frantic edits onto dense information.
 - Match SFX to actual events: soft directional sweep for a camera move, restrained short impact for a model landing or value reveal, lighter tap for a confirmed selection; no SFX pile-up or loud gimmicks. Use silence/space intentionally.
-- Maintain a clear speech-first mix; duck licensed/background music beneath narration. Avoid clipping, clicks, abrupt audio cuts. Confirm the final audio by listening when possible.
+- Use only physical sound effects or deliberate silence. If supplied or requested speech is present, automate competing effects around key words and remove any music from the working edit. Avoid clipping, clicks, abrupt audio cuts. Confirm the final audio by listening when possible.
 - For a direct preview or comparison where audio is inaccessible, describe the proposed sound cues as recommendations, not as observed properties of the references.
 
 ## Calibration and inspection

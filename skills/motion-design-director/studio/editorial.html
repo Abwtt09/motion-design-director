@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>شكلان ومساحة واحدة · دراسة حركة</title>
+<style>
+  :root {color-scheme:dark; --paper:#f8f0de; --muted:#c0baad; --accent:#ff8956; --line:#4a4841}
+  * {box-sizing:border-box}
+  body {margin:0; background:#1b1b18; color:var(--paper); font:16px/1.75 "Noto Sans Arabic",Tahoma,sans-serif}
+  main {display:grid; grid-template-columns:minmax(270px,415px) minmax(295px,395px); gap:clamp(28px,7vw,95px);
+        align-items:center; justify-content:center; min-height:100vh; padding:28px 5vw}
+  canvas {display:block; width:100%; max-width:clamp(218px,calc(56.25vh - 101px),415px);
+          height:auto; margin:auto; background:var(--paper); cursor:pointer; box-shadow:0 16px 40px #0003}
+  .row {display:flex; align-items:center; justify-content:space-between; gap:.5em}
+  #transport {margin-top:15px; gap:6px}
+  button {font:inherit; font-size:.9rem; padding:4px 12px; border-radius:7px; min-height:44px;
+          background:transparent; color:inherit; cursor:pointer; border:1px solid var(--line)}
+  button:hover,button[aria-current] {color:var(--accent); border-color:var(--accent)}
+  #play {background:var(--accent); color:#1b1b18; border:none; min-width:5.5rem; font-weight:bold}
+  #play:hover {background:var(--paper)}
+  :focus-visible {outline:3px solid var(--paper); outline-offset:4px}
+  input[type=range] {display:block; width:100%; height:32px; margin:0; cursor:pointer; accent-color:var(--accent)}
+  #time,code,bdi {font:14px/1.6 ui-monospace,Consolas,monospace}
+  #time {margin-right:auto; white-space:nowrap}
+  #time,small,p {color:var(--muted); font-size:.86rem}
+  h1 {font:700 clamp(32px,4vw,47px)/1.45 "Noto Naskh Arabic",serif; margin:.1em 0 .45em}
+  h2 {font-size:1rem; margin:0 0 .6rem}
+  .kicker,output {color:var(--accent); font-weight:bold}
+  .kicker {font-size:.83rem}
+  .block {border-top:1px solid var(--line); padding:17px 0}
+  .jumps button {flex:1; white-space:nowrap; padding:6px}
+  .jumps bdi {display:block; font-size:.74rem}
+  p {margin:.55em 0}
+  code {display:block; font-size:.77rem; overflow-wrap:anywhere; user-select:all; color:var(--paper)}
+  @media(max-width:710px) {
+    main {grid-template-columns:minmax(0,415px); padding:18px 16px; gap:20px}
+    canvas {max-width:clamp(196px,39vh,320px)}
+  }
+  @media(max-width:375px) {
+    #time {font-size:.75rem}
+    #transport button {padding-inline:8px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <section aria-label="معاينة الحركة">
+    <canvas id="page" width="540" height="960" role="button" tabindex="0" aria-label="تشغيل المعاينة"></canvas>
+    <div class="row" id="transport" dir="ltr">
+      <button id="play" dir="rtl">تشغيل</button>
+      <button id="prev" aria-label="الإطار السابق">−1</button>
+      <button id="next" aria-label="الإطار التالي">+1</button>
+      <span id="time"></span>
+    </div>
+    <input type="range" min="0" value="0" step="1" dir="ltr" id="seek" aria-label="الإطار">
+    <noscript>فعّل جافاسكربت لتشغيل المعاينة.</noscript>
+  </section>
+  <section>
+    <div class="row"><span class="kicker">دراسة حركة</span><small dir="ltr">9:16 · 30 fps</small></div>
+    <h1>شكلان ومساحة واحدة</h1>
+    <div class="block">
+      <div class="row">
+        <label for="side">طول ضلع المربّع</label>
+        <output id="length" for="side"></output>
+      </div>
+      <input type="range" id="side" min="10" max="50" step="2" value="20" dir="ltr">
+      <div class="row"><span>أبعاد المستطيل</span><output id="dimensions" for="side"></output></div>
+      <div class="row"><span>مساحة كل قطعة</span><output id="area" for="side"></output></div>
+    </div>
+    <div class="block">
+      <h2>توقّف عند لقطة</h2>
+      <div class="row jumps">
+        <button data-frame="36">البداية<bdi>036</bdi></button>
+        <button data-frame="106">المربّع<bdi>106</bdi></button>
+        <button data-frame="246">النتيجة<bdi>246</bdi></button>
+      </div>
+      <p>استخدم سهم اليمين للتقدّم إطارًا واليسار للرجوع.</p>
+    </div>
+    <div class="block">
+      <h2>تصدير الفيديو</h2>
+      <p>المعاينة صامتة. شغّل الأمر من مجلد المهارة لتصدير الفيديو بمؤثرات صوتية خفيفة وبدون موسيقى.</p>
+      <code id="command" dir="ltr"></code>
+    </div>
+  </section>
+</main>
+<script src="editorial.js"></script>
+<script>
+(() => {
+  'use strict';
+  const byId = id => document.getElementById(id);
+  const canvas = byId('page'), play = byId('play'), seek = byId('seek'), side = byId('side');
+  const jumps = document.querySelectorAll('[data-frame]');
+  const {draw, fps, frames} = window.Editorial;
+  const last = frames - 1;
+  seek.max = last;
+  let frame = 0, playing = false, origin = 0, task = 0;
+
+  function show(index) {
+    frame = Math.max(0, Math.min(index, last));
+    draw(canvas, frame, {side: Number(side.value)});
+    seek.value = frame;
+    byId('time').textContent = (frame / fps).toFixed(2) + 's · ' + String(frame).padStart(3, '0');
+    play.textContent = playing ? 'إيقاف' : frame === last ? 'إعادة' : 'تشغيل';
+    canvas.setAttribute('aria-label', play.textContent + ' المعاينة');
+    for (const button of jumps) {
+      if (Number(button.dataset.frame) === frame) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    }
+  }
+  function pauseAt(index) {
+    cancelAnimationFrame(task);
+    playing = false;
+    show(index);
+  }
+  function tick(now) {
+    const next = Math.max(frame, Math.floor((now - origin) * fps / 1000));
+    if (next >= last) return pauseAt(last);
+    if (next !== frame) show(next);
+    task = requestAnimationFrame(tick);
+  }
+  function toggle() {
+    if (playing) return pauseAt(frame);
+    playing = true;
+    show(frame === last ? 0 : frame);
+    origin = performance.now() - frame * 1000 / fps;
+    task = requestAnimationFrame(tick);
+  }
+  function measure() {
+    const n = Number(side.value);
+    byId('length').textContent = n + ' م';
+    byId('dimensions').textContent = '\u2066' + (2*n) + ' × ' + (n/2) + '\u2069 م';
+    byId('area').textContent = n*n + ' م²';
+    byId('command').textContent = 'node scripts/editorial.cjs ../preview.mp4 --side ' + n;
+    show(frame);
+  }
+  play.onclick = canvas.onclick = toggle;
+  byId('prev').onclick = () => pauseAt(frame - 1);
+  byId('next').onclick = () => pauseAt(frame + 1);
+  jumps.forEach(button => { button.onclick = () => pauseAt(Number(button.dataset.frame)); });
+  seek.oninput = () => pauseAt(Number(seek.value));
+  side.oninput = measure;
+  document.addEventListener('keydown', event => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.target.tagName === 'INPUT') return;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      event.preventDefault();
+      pauseAt(frame + (event.key === 'ArrowRight' ? 1 : -1));
+    } else if (event.target === canvas && (event.key === ' ' || event.key === 'Enter')) {
+      event.preventDefault();
+      if (!event.repeat) toggle();
+    }
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (playing && document.hidden) pauseAt(frame);
+  });
+  measure();
+})();
+</script>
+</body>
+</html>

@@ -38,7 +38,7 @@ assert.ok(Math.abs(A.ease(.5)-.5)<1e-6);
 assert.ok(A.ease(.5,true)>.95);
 assert.equal(Math.abs(A.wiggle(1,4)),0);
 (async()=>{
-  const browser=await chromium.launch({channel:process.env.BROWSER_CHANNEL||'chrome',headless:true});
+  const browser=await chromium.launch(process.env.CHROME_PATH ? {executablePath:process.env.CHROME_PATH,headless:true} : {channel:process.env.BROWSER_CHANNEL||'chrome',headless:true});
   try{
     const page=await browser.newPage({offline:true});
     const errors=[];
